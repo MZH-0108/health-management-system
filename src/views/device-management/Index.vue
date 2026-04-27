@@ -3,16 +3,16 @@
     <el-card class="filter-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="设备名称">
-          <el-input v-model="searchForm.name" placeholder="请输入设备名称" clearable />
+          <el-input v-model="searchForm.name" placeholder="请输入设备名称" clearable style="width: 180px" />
         </el-form-item>
         <el-form-item label="设备类型">
-          <el-select v-model="searchForm.type" placeholder="请选择类型" clearable>
+          <el-select v-model="searchForm.type" placeholder="请选择类型" clearable style="width: 140px">
             <el-option label="水质监测" value="水质监测" />
             <el-option label="智能水表" value="智能水表" />
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable>
+          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable style="width: 140px">
             <el-option label="在线" value="online" />
             <el-option label="告警" value="warning" />
             <el-option label="离线" value="offline" />

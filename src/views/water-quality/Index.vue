@@ -3,7 +3,7 @@
     <el-card class="filter-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="站点名称">
-          <el-select v-model="searchForm.siteId" placeholder="请选择站点" clearable>
+          <el-select v-model="searchForm.siteId" placeholder="请选择站点" clearable style="width: 180px">
             <el-option
               v-for="site in sites"
               :key="site.id"
@@ -13,7 +13,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable>
+          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable style="width: 140px">
             <el-option label="正常" value="normal" />
             <el-option label="预警" value="warning" />
             <el-option label="异常" value="abnormal" />
