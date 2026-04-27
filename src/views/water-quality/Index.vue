@@ -71,42 +71,44 @@
         </div>
       </template>
 
-      <el-table :data="tableData" style="width: 100%" v-loading="loading" stripe>
-        <el-table-column prop="siteName" label="站点名称" min-width="180" />
-        <el-table-column prop="ph" label="pH值" width="120">
-          <template #default="{ row }">
-            <span :class="getPhStatus(row.ph)">{{ row.ph }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="turbidity" label="浊度(NTU)" width="120">
-          <template #default="{ row }">
-            <span :class="getTurbidityStatus(row.turbidity)">{{ row.turbidity }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="chlorine" label="余氯(mg/L)" width="120">
-          <template #default="{ row }">
-            <span :class="getChlorineStatus(row.chlorine)">{{ row.chlorine }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="temperature" label="温度(℃)" width="100" />
-        <el-table-column prop="conductivity" label="电导率(μS/cm)" width="120" />
-        <el-table-column prop="status" label="状态" width="100">
-          <template #default="{ row }">
-            <el-tag :type="getStatusTagType(row.status)" size="small">
-              {{ getStatusText(row.status) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="updateTime" label="更新时间" width="180" />
-        <el-table-column label="操作" width="120" fixed="right">
-          <template #default="{ row }">
-            <el-button type="primary" link size="small" @click="handleView(row)">
-              <el-icon><View /></el-icon>
-              详情
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="table-wrapper">
+        <el-table :data="tableData" style="width: 100%" v-loading="loading" stripe max-height="350">
+          <el-table-column prop="siteName" label="站点名称" min-width="180" />
+          <el-table-column prop="ph" label="pH值" width="120">
+            <template #default="{ row }">
+              <span :class="getPhStatus(row.ph)">{{ row.ph }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="turbidity" label="浊度(NTU)" width="120">
+            <template #default="{ row }">
+              <span :class="getTurbidityStatus(row.turbidity)">{{ row.turbidity }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="chlorine" label="余氯(mg/L)" width="120">
+            <template #default="{ row }">
+              <span :class="getChlorineStatus(row.chlorine)">{{ row.chlorine }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="temperature" label="温度(℃)" width="100" />
+          <el-table-column prop="conductivity" label="电导率(μS/cm)" width="120" />
+          <el-table-column prop="status" label="状态" width="100">
+            <template #default="{ row }">
+              <el-tag :type="getStatusTagType(row.status)" size="small">
+                {{ getStatusText(row.status) }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="updateTime" label="更新时间" width="180" />
+          <el-table-column label="操作" width="120" fixed="right">
+            <template #default="{ row }">
+              <el-button type="primary" link size="small" @click="handleView(row)">
+                <el-icon><View /></el-icon>
+                详情
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
 
       <el-pagination
         v-model:current-page="pagination.currentPage"
@@ -529,7 +531,7 @@ onMounted(() => {
 
 .table-card {
   flex: 1;
-  min-height: 0;
+  min-height: 300px;
   display: flex;
   flex-direction: column;
 
@@ -544,6 +546,13 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
   }
 
   :deep(.el-table) {
