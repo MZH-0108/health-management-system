@@ -3,7 +3,7 @@
     <el-card class="filter-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="站点名称">
-          <el-select v-model="searchForm.siteId" placeholder="请选择站点" clearable>
+          <el-select v-model="searchForm.siteId" placeholder="请选择站点" clearable style="width: 180px">
             <el-option
               v-for="site in sites"
               :key="site.id"
@@ -13,14 +13,14 @@
           </el-select>
         </el-form-item>
         <el-form-item label="运维类型">
-          <el-select v-model="searchForm.type" placeholder="请选择类型" clearable>
+          <el-select v-model="searchForm.type" placeholder="请选择类型" clearable style="width: 140px">
             <el-option label="巡检" value="巡检" />
             <el-option label="维修" value="维修" />
             <el-option label="保养" value="保养" />
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable>
+          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable style="width: 140px">
             <el-option label="进行中" value="processing" />
             <el-option label="已完成" value="completed" />
           </el-select>

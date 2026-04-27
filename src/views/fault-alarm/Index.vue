@@ -3,7 +3,7 @@
     <el-card class="filter-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="站点名称">
-          <el-select v-model="searchForm.siteId" placeholder="请选择站点" clearable>
+          <el-select v-model="searchForm.siteId" placeholder="请选择站点" clearable style="width: 180px">
             <el-option
               v-for="site in sites"
               :key="site.id"
@@ -13,7 +13,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="报警级别">
-          <el-select v-model="searchForm.level" placeholder="请选择级别" clearable>
+          <el-select v-model="searchForm.level" placeholder="请选择级别" clearable style="width: 140px">
             <el-option label="紧急" value="critical" />
             <el-option label="重要" value="major" />
             <el-option label="一般" value="warning" />
@@ -21,7 +21,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="处理状态">
-          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable>
+          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable style="width: 140px">
             <el-option label="未处理" value="unhandled" />
             <el-option label="处理中" value="handling" />
             <el-option label="已处理" value="handled" />
